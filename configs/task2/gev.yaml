@@ -1,0 +1,7 @@
+name: gev
+manifest: task2_v3/task2_manifest.json
+normalize: true
+pot_quantile: 0.9
+u_danger_mps: 15.0
+cost_miss: 10.0
+cost_fa: 1.0

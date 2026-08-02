@@ -1,0 +1,10 @@
+name: windrose_avg
+# Cache root for this task's manifest. The server default is kept, so no
+# committed run changes path; override it with the LAAT_CACHE_ROOT
+# environment variable to run the released config off the server.
+cache_root: D:/zhoushixiong/laat_benchmarks/cache
+manifest: task4/task4_manifest.json
+normalize: true
+# Uninformed equal weighting, documented as a heuristic choice. The retired
+# value here was the label generator's own blend vector (T4-01).
+weights: equal

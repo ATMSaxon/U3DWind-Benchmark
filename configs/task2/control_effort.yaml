@@ -1,0 +1,8 @@
+name: control_effort
+manifest: task2_v3/task2_manifest.json
+normalize: true
+# T2-10. Robust min-max quantiles for the [0, 1] squash, fitted on TRAIN only.
+q_lo: 0.05
+q_hi: 0.95
+cost_miss: 10.0
+cost_fa: 1.0

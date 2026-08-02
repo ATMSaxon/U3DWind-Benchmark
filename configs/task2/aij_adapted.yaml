@@ -1,0 +1,16 @@
+name: aij_adapted
+manifest: task2_v3/task2_manifest.json
+normalize: true
+# T2-08. The AIJ power law is retained but re-anchored: the reference value is
+# the vehicle's own 7.6 m/s sustained-wind limit quoted at the 100 m cruise
+# altitude, scaled to each waypoint's altitude. The old anchor (15 m/s
+# pedestrian "dangerous" rank at 10 m, scaled UP) gave 18.3 to 23.5 m/s over
+# the flown band, which the observed field never reaches, so the baseline
+# emitted the literal constant sigmoid(-2) = 0.1192.
+u_thr_ref_mps: 7.6
+alpha: 0.16
+z_ref_m: 100.0
+frac_center: 0.10
+frac_slope: 10.0
+cost_miss: 10.0
+cost_fa: 1.0

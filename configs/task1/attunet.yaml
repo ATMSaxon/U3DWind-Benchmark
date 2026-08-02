@@ -1,0 +1,17 @@
+name: attunet
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+base: 16
+depth: 3
+epochs: 60
+batch_size: 1
+lr: 1.0e-3
+amp: true
+val_every: 2
+crop_z: [0, 32]
+crop_xy: 384
+# Conditioning: 1 geometry mask + speed + sin(dir) + cos(dir) + the 3-way
+# seasonal one-hot (annual/summer/winter). Pinned here so a checkpoint
+# trained before the scenario conditioning fails to load instead of
+# silently rebuilding a 4-channel network.
+in_channels: 7

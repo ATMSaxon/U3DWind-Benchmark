@@ -1,0 +1,15 @@
+name: xgboost
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+n_estimators: 200
+max_depth: 6
+lr: 0.1
+n_jobs: 4
+subsample_per_case: 100000
+epochs: 1          # XGBoost trains in one shot; kept for registry parity
+batch_size: 1
+amp: false
+crop_z: [0, 32]
+crop_xy: 384
+# Per-voxel features: 9 geometric/inflow columns + the 3-way seasonal one-hot.
+n_features: 12

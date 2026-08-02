@@ -1,0 +1,8 @@
+name: voronoi
+manifest: task3_v2/task5_manifest.json
+n_sensors: 64
+# Observation noise (T3-06). Sensors report value + N(0, sigma^2) in m/s;
+# the same sigma is what the Kalman likelihood assumes. Sweep it with
+# `run_benchmark.py --obs-noise <sigma>`; do not fork this file per level.
+obs_noise_sigma: 0.2
+sensor_strategy: mixed

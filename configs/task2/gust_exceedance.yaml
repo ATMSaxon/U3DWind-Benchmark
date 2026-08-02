@@ -1,0 +1,14 @@
+name: gust_exceedance
+manifest: task2_v3/task2_manifest.json
+normalize: true
+# T2-08. The criterion is now on the gust proxy U_h + peak_factor * sigma_u
+# (decision G13, gust proxy from mean + TKE), not on sigma_u alone. The old
+# 3.0 m/s sigma_u threshold was unreachable in the 40 m block-averaged TKE
+# outside the u09 slot, so the score was a constant and AUC an artefact.
+# 7.6 m/s is the 17 mph UAM sustained-wind operational threshold.
+gust_threshold_mps: 7.6
+peak_factor: 2.0
+frac_center: 0.10
+frac_slope: 8.0
+cost_miss: 10.0
+cost_fa: 1.0

@@ -1,0 +1,9 @@
+name: gp_classifier
+manifest: task2_v3/task2_manifest.json
+normalize: true
+n_inducing: 128
+lr: 0.05
+epochs: 100
+max_train: 3000
+cost_miss: 10.0
+cost_fa: 1.0

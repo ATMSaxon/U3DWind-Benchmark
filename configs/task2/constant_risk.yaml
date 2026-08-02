@@ -1,0 +1,5 @@
+name: constant_risk
+manifest: task2_v3/task2_manifest.json
+normalize: true
+cost_miss: 10.0
+cost_fa: 1.0

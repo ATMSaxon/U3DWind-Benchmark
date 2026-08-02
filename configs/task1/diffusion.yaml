@@ -1,0 +1,23 @@
+name: diffusion
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+base: 16
+depth: 3
+# T=20 on the old linear schedule ended at alpha_bar=0.8168, so x_T still held
+# ~90 percent of the signal amplitude while the sampler started from N(0, I).
+# The cosine schedule reaches a negligible terminal alpha_bar at any T; 200
+# steps keep the reverse chain smooth enough to be worth sampling.
+schedule: cosine
+diffusion_steps: 200
+epochs: 40
+batch_size: 1
+lr: 1.0e-3
+amp: false
+val_every: 2
+crop_z: [0, 32]
+crop_xy: 384
+# Conditioning: 1 geometry mask + speed + sin(dir) + cos(dir) + the 3-way
+# seasonal one-hot (annual/summer/winter). Pinned here so a checkpoint
+# trained before the scenario conditioning fails to load instead of
+# silently rebuilding a 4-channel network.
+in_channels: 7

@@ -1,0 +1,10 @@
+name: richardson
+manifest: task2_v3/task2_manifest.json
+normalize: true
+N_sq: 1.0e-4
+# T2-08. Floor the waypoint-to-waypoint vertical separation at the observed
+# grid spacing (40 m). The old 1e-3 m floor produced |dU/dz| of order 1e3 1/s,
+# so Ri was below 0.25 everywhere and the unstable fraction was a constant 1.0.
+dz_floor_m: 40.0
+cost_miss: 10.0
+cost_fa: 1.0

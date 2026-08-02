@@ -1,0 +1,13 @@
+name: gappy_pod
+manifest: task3_v2/task5_manifest.json
+n_sensors: 64
+n_modes: 24
+# Observation noise (T3-06). Sensors report value + N(0, sigma^2) in m/s;
+# the same sigma is what the Kalman likelihood assumes. Sweep it with
+# `run_benchmark.py --obs-noise <sigma>`; do not fork this file per level.
+obs_noise_sigma: 0.2
+sensor_strategy: mixed
+# Full per-strategy breakdown. This family has no training-time strategy (the
+# POD prior is fitted on whole fields, not on sensor networks), so all three
+# columns are on-design for it and the breakdown is like-for-like across them.
+sweep_strategies: [rooftop, corridor, mixed]

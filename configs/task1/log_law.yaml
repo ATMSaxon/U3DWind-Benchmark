@@ -1,0 +1,5 @@
+name: log_law
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+crop_z: [0, 32]
+crop_xy: 384

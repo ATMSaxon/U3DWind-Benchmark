@@ -1,0 +1,35 @@
+name: swin3d_conformal
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+dim: 48
+window_size: 4
+heads: [3, 6]
+depth: [2, 2]
+patch: 4
+epochs: 60
+batch_size: 1
+lr: 1.0e-3
+amp: true
+val_every: 2
+crop_z: [0, 32]
+crop_xy: 384
+# Split conformal over CASES, not voxels. calib_frac carves whole seasonal
+# groups out of the VALIDATION pool: those cases never entered a gradient step,
+# and the groups left behind are the ones that select best.pt, so the base
+# model is retrained with the reduced validation split. With n_cal cases the
+# smallest attainable miscoverage is 1/(n_cal+1), and the run records whether
+# the requested alpha cleared it, which is why half the pool is carved rather
+# than a fifth: the IE validation pool holds about 6 groups, so 0.5 leaves
+# roughly 9 calibration cases and alpha = 0.1 stays attainable.
+# Calibration and test cases still sit on either side of the split's own shift,
+# so the guarantee is conditional; see conformal_protocol.exchangeability in
+# summary.json.
+alpha: 0.1
+calib_frac: 0.5
+score_quantile: 0.95
+base_runs: D:/zhoushixiong/laat_benchmarks/runs
+# Conditioning: 1 geometry mask + speed + sin(dir) + cos(dir) + the 3-way
+# seasonal one-hot (annual/summer/winter). Pinned here so a checkpoint
+# trained before the scenario conditioning fails to load instead of
+# silently rebuilding a 4-channel network.
+in_channels: 7

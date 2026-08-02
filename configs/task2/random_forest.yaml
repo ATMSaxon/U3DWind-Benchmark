@@ -1,0 +1,8 @@
+name: random_forest
+manifest: task2_v3/task2_manifest.json
+normalize: true
+n_estimators: 400
+max_depth: null
+min_samples_leaf: 2
+cost_miss: 10.0
+cost_fa: 1.0

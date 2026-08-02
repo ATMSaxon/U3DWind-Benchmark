@@ -1,0 +1,13 @@
+name: kriging
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+crop_z: [0, 32]
+crop_xy: 384
+# Ordinary kriging of the residual over (space, inflow direction). The fit runs
+# on block means of the crop because a dense system on 4.7e6 nodes is not
+# practical; these factors are the resolution the row actually resolves and are
+# echoed into summary.json.
+coarsen: [2, 8, 8]          # z, y, x block-mean factors
+n_obs_locations: 64         # observation nodes per neighbour case
+max_observations: 1200      # cap on n_case * n_obs_locations, the system size
+variogram_bins: 12

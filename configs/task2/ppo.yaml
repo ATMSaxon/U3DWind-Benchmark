@@ -1,0 +1,13 @@
+name: ppo
+manifest: D:/zhoushixiong/laat_benchmarks/cache/task2_planners/task2_planner_manifest.json
+hidden: 128
+lr: 3.0e-4
+clip: 0.2
+gamma: 0.99
+n_iter: 500
+v_ref: 15.0
+sigma_gust_mps: 1.5
+n_robust_trials: 25
+# Gap against the b4g coarse-graph Dijkstra reference is only meaningful
+# for a baseline solved at the same coarsening; leave false to drop the column.
+reference_same_graph: false

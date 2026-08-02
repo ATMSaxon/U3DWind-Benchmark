@@ -1,0 +1,14 @@
+name: transformer
+manifest: task2_v3/task2_manifest.json
+normalize: true
+d_model: 128
+nhead: 8
+n_layers: 6
+ff_mult: 4
+dropout: 0.1
+epochs: 50
+batch_size: 32
+lr: 5.0e-4
+amp: true
+cost_miss: 10.0
+cost_fa: 1.0

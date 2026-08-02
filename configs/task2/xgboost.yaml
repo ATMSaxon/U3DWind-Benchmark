@@ -1,0 +1,9 @@
+name: xgboost
+manifest: task2_v3/task2_manifest.json
+normalize: true
+n_estimators: 400
+max_depth: 6
+lr: 0.1
+tree_method: hist
+cost_miss: 10.0
+cost_fa: 1.0

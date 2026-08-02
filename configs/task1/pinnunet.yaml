@@ -1,0 +1,25 @@
+name: pinnunet
+index: D:/zhoushixiong/laat_benchmarks/cache/shanghai_index.json
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+base: 16
+depth: 3
+epochs: 60
+batch_size: 1
+lr: 1.0e-3
+# The continuity residual is now mean |div u| in 1/s, measured on de-normalised
+# velocity with the case's own metre spacings, so lambda_div: 0.1 (which weighted
+# a stencil-offset artefact of z-scored channels and left the penalty at 0.009
+# percent of the loss) is not comparable. At |div u| ~ 2e-2 1/s a weight of 10
+# puts the penalty in the 10 to 30 percent band; the realised share is logged
+# every epoch and stamped into summary.json as div_loss_fraction_final, so the
+# ablation is auditable rather than assumed.
+lambda_div: 10.0
+amp: true
+val_every: 2
+crop_z: [0, 32]
+crop_xy: 384
+# Conditioning: 1 geometry mask + speed + sin(dir) + cos(dir) + the 3-way
+# seasonal one-hot (annual/summer/winter). Pinned here so a checkpoint
+# trained before the scenario conditioning fails to load instead of
+# silently rebuilding a 4-channel network.
+in_channels: 7

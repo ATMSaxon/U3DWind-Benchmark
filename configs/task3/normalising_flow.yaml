@@ -1,0 +1,17 @@
+name: normalising_flow
+manifest: task3_v2/task5_manifest.json
+n_sensors: 64
+base: 16
+depth: 3
+epochs: 40
+batch_size: 1
+lr: 1.0e-3
+amp: true
+# Observation noise (T3-06). Sensors report value + N(0, sigma^2) in m/s;
+# the same sigma is what the Kalman likelihood assumes. Sweep it with
+# `run_benchmark.py --obs-noise <sigma>`; do not fork this file per level.
+obs_noise_sigma: 0.2
+sensor_strategy: mixed
+# Sensor-efficiency sweep (T3-04): n_s is randomised over the sweep tiers
+# during training, so one trained model is on-design at 16, 64 and 256.
+train_n_s_sweep: true

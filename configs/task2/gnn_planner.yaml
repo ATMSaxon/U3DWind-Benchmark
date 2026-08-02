@@ -1,0 +1,13 @@
+name: gnn_planner
+manifest: D:/zhoushixiong/laat_benchmarks/cache/task2_planners/task2_planner_manifest.json
+hidden: 64
+lr: 1.0e-3
+epochs: 40
+max_train_cases: 6
+max_steps: 200
+v_ref: 15.0
+sigma_gust_mps: 1.5
+n_robust_trials: 25
+# Gap against the b4g coarse-graph Dijkstra reference is only meaningful
+# for a baseline solved at the same coarsening; leave false to drop the column.
+reference_same_graph: false

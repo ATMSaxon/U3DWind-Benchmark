@@ -1,0 +1,18 @@
+name: unet3d_aware
+index: D:/zhoushixiong/laat_benchmarks/cache/task5_v2/task5_manifest.json
+n_src_x: 4
+n_src_y: 4
+src_z_m: 120.0
+lw_dba: 80.0
+epochs: 8
+batch_size: 2
+lr: 1.0e-3
+rec_z_m: 40.0
+# Crop index of the acoustic ground: the LBM-LES volumes carry two solid
+# wall layers below the lowest resolved fluid level, so z index 2 is the
+# first fluid level (matches data.task5_acoustic.GROUND_LEVEL_IDX and the
+# fluid[2:] re-referencing used by the diffraction validation harness).
+ground_idx: 2
+# GT cache: resolved by data.task5_dataset.resolve_gt_cache_dir. `gt_cache_dir`
+# is the one canonical key; leave it unset and both scripts/precompute_t5_gt.py
+# and models.task5_noise._common.load_task5 use <index dir>/gt_cache_diff.

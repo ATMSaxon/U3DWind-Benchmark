@@ -1,0 +1,10 @@
+name: lawson
+# Cache root for this task's manifest. The server default is kept, so no
+# committed run changes path; override it with the LAAT_CACHE_ROOT
+# environment variable to run the released config off the server.
+cache_root: D:/zhoushixiong/laat_benchmarks/cache
+manifest: task4/task4_manifest.json
+normalize: true
+u_thresh_mps: 6.0
+w_avail: 1.0
+w_gust: 0.5

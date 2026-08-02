@@ -1,0 +1,12 @@
+name: bilstm
+manifest: task2_v3/task2_manifest.json
+normalize: true
+hidden: 64
+n_layers: 2
+dropout: 0.1
+epochs: 50
+batch_size: 32
+lr: 1.0e-3
+amp: true
+cost_miss: 10.0
+cost_fa: 1.0

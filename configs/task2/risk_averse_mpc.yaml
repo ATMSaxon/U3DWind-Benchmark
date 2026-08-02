@@ -1,0 +1,14 @@
+name: risk_averse_mpc
+manifest: D:/zhoushixiong/laat_benchmarks/cache/task2_planners/task2_planner_manifest.json
+horizon: 10
+n_scenarios: 16
+alpha: 0.90
+sigma_w: 1.2
+ell: 3.0
+step_size: 50.0
+v_ref: 15.0
+sigma_gust_mps: 1.5
+n_robust_trials: 25
+# Gap against the b4g coarse-graph Dijkstra reference is only meaningful
+# for a baseline solved at the same coarsening; leave false to drop the column.
+reference_same_graph: false

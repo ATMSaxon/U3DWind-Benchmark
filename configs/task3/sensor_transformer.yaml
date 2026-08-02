@@ -1,0 +1,27 @@
+name: sensor_transformer
+manifest: task3_v2/task5_manifest.json
+n_sensors: 64
+d: 128
+heads: 4
+n_blocks: 3
+n_freq: 6
+coarse_shape: [8, 16, 16]
+epochs: 40
+batch_size: 1
+lr: 1.0e-3
+amp: true
+# Observation noise (T3-06). Sensors report value + N(0, sigma^2) in m/s;
+# the same sigma is what the Kalman likelihood assumes. Sweep it with
+# `run_benchmark.py --obs-noise <sigma>`; do not fork this file per level.
+obs_noise_sigma: 0.2
+sensor_strategy: mixed
+# This model is trained on the mixed network, so it is reported under `mixed`
+# only: the rooftop-only and corridor-only columns would score it on networks
+# it never saw and put that next to the training-free ROM family, which is the
+# n_s confound on the strategy axis. sweep_protocol drops the other two and
+# lists them in sensor_efficiency_protocol.strategy_exclusions. Train one
+# model per strategy if the full breakdown is wanted for this family.
+sweep_strategies: [rooftop, corridor, mixed]
+# Sensor-efficiency sweep (T3-04): n_s is randomised over the sweep tiers
+# during training, so one trained model is on-design at 16, 64 and 256.
+train_n_s_sweep: true

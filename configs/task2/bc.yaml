@@ -1,0 +1,14 @@
+name: bc
+manifest: D:/zhoushixiong/laat_benchmarks/cache/task2_planners/task2_planner_manifest.json
+K: 30
+hidden: 128
+lr: 1.0e-3
+epochs: 50
+batch_size: 256
+step: 60.0
+v_ref: 15.0
+sigma_gust_mps: 1.5
+n_robust_trials: 25
+# Gap against the b4g coarse-graph Dijkstra reference is only meaningful
+# for a baseline solved at the same coarsening; leave false to drop the column.
+reference_same_graph: false

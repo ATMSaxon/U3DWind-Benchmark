@@ -1,0 +1,36 @@
+# Cross-city split (G10): train Shanghai, test Hong Kong.
+#
+# The index MUST be the merged one, because data/splits.py partitions the CC
+# split by case["city"] and a single-city index cannot produce a CC split at
+# all. Build it with, on the server:
+#   python data/merge_indices.py --out cache/sh_hk_index.json \
+#     --index cache/shanghai_index.json --index cache/hongkong_bench_index.json \
+#     --stats-cities Shanghai
+# --stats-cities Shanghai keeps Hong Kong's mean and variance out of the
+# training normalisation; scripts/run_benchmark.py refuses to start a CC run
+# against an index whose norm_stats_cities contains the held-out city.
+#
+# Hong Kong must already be on the 40.1031 m lattice (data/resample_to_grid.py
+# --spacing 40.1031256), so the index crop below means the same physical
+# window in both cities. The dataset also requires the two cities to agree on
+# the first level height z0 within 0.5 m, since voxel index k has to denote one
+# height for a cross-city claim to mean anything; if they do not, the run stops
+# before training and names the offending cases.
+name: deeponet
+index: D:/zhoushixiong/laat_benchmarks/cache/sh_hk_index.json
+held_out_city: HongKong
+variables: [u_avg_u, u_avg_v, u_avg_w, tke]
+latent: 128
+hidden: 128
+depth: 4
+n_query_per_case: 16384
+epochs: 60
+batch_size: 1
+lr: 1.0e-3
+amp: false
+val_every: 2
+crop_z: [0, 32]
+crop_xy: 384
+# Branch vector: speed + sin(dir) + cos(dir) + the 3-way seasonal one-hot.
+# DeepONet has no input planes, so the scenario rides here instead.
+branch_dim: 6
