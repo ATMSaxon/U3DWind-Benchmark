@@ -5,7 +5,7 @@ and Benchmark for Urban Air Mobility**.
 
 U3DWind is a building-resolved urban wind-field dataset generated with the
 GPU-accelerated LBM-LES framework
-[LatticeUrbanWind](https://github.com/ATMSaxon/LatticeUrbanWind), covering five
+[LatticeUrbanWind](https://github.com/hweifluids/LatticeUrbanWind), covering five
 megacities (Beijing, Shanghai, Guangzhou, Shenzhen, Hong Kong), 16 inflow
 directions, three reference wind speeds, and three seasonal scenarios
 (720 stationary cases). Released fields: time-averaged 3D3C velocity, TKE,
